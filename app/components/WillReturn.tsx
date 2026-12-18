@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 // Global state for visibility
 let willReturnEnabled = true;
@@ -31,7 +31,7 @@ export default function WillReturn() {
   const cycleStartRef = useRef<number>(0);
   const startedRef = useRef(false);
 
-  const name = searchParams.get("name") || "KMaar";
+  const name = searchParams.get("name") || "Shai Hulud";
 
   useEffect(() => {
     const unsubscribe = subscribeWillReturn(setEnabled);
@@ -67,8 +67,10 @@ export default function WillReturn() {
         setStep(1);
       } else if (elapsed < 5000) {
         setStep(2);
-      } else if (elapsed < 9000) {
+      } else if (elapsed < 7000) {
         setStep(3);
+      } else if (elapsed < 11000) {
+        setStep(4);
       } else {
         cycleStartRef.current = timestamp;
         setStep(0);
@@ -86,15 +88,28 @@ export default function WillReturn() {
 
   return (
     <div className="absolute top-[70%] left-1/2 -translate-x-1/2 z-[100] pointer-events-none text-center whitespace-nowrap">
-      <p className="font-['Cooper_Hewitt'] text-[1.5vmin] font-medium tracking-[0.2em] text-white/80 drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]">
-        <span className={`inline transition-opacity duration-1000 ${step >= 1 ? "opacity-100" : "opacity-0"}`}>
+      <p className="font-['Cooper_Hewitt'] text-[1.5vmin] font-medium tracking-[0.2em] pl-[0.2em] text-white/80 drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]">
+        <span
+          className={`inline transition-opacity duration-1000 ${step >= 1 ? "opacity-100" : "opacity-0"}`}
+        >
           {name}
         </span>
-        <span className={`inline transition-opacity duration-1000 ${step >= 2 ? "opacity-100" : "opacity-0"}`}>
-          {" "}Will Return In{" "}
+        <span
+          className={`inline transition-opacity duration-1000 ${step >= 2 ? "opacity-100" : "opacity-0"}`}
+        >
+          {" "}
+          Will Return In{" "}
         </span>
-        <span className={`inline transition-opacity duration-1000 ${step >= 3 ? "opacity-100" : "opacity-0"}`}>
-          Avengers: Doomsday
+        <span
+          className={`inline transition-opacity duration-1000 ${step >= 3 ? "opacity-100" : "opacity-0"}`}
+        >
+          Dune: Part 3
+        </span>
+        <span
+          className={`inline transition-opacity duration-1000 ${step >= 4 ? "opacity-100" : "opacity-0"}`}
+        >
+          {" "}
+          après un passage chez Ishin
         </span>
       </p>
     </div>
